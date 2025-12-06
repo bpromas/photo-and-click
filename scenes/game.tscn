@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cb56cg3ohg128"]
+
+[ext_resource type="Script" uid="uid://bc7vb21lrsqq6" path="res://scripts/world.gd" id="2_lnu2h"]
+
+[node name="Game" type="Node2D"]
+
+[node name="World" type="Node2D" parent="."]
+script = ExtResource("2_lnu2h")
+
+[node name="Background" type="Sprite2D" parent="World"]
+position = Vector2(580, 328)
