@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://kcmp4l3yk5cu"]
+
+[ext_resource type="Texture2D" uid="uid://c68pv6xiti0t7" path="res://images/corridor.jpg" id="1_mj2as"]
+[ext_resource type="Script" uid="uid://djpge8tcb6lfa" path="res://scripts/corridor.gd" id="1_pucmg"]
+[ext_resource type="PackedScene" uid="uid://dg10va82lmxvv" path="res://scenes/hotspot.tscn" id="2_xswuy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pucmg"]
+size = Vector2(56, 567)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mus4g"]
+size = Vector2(105, 243)
+
+[node name="Corridor" type="Node2D"]
+script = ExtResource("1_pucmg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_mj2as")
+
+[node name="ToBedroom" parent="." instance=ExtResource("2_xswuy")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToBedroom"]
+position = Vector2(112, -33.5)
+shape = SubResource("RectangleShape2D_pucmg")
+
+[node name="ToLivingRoom" parent="." instance=ExtResource("2_xswuy")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToLivingRoom"]
+position = Vector2(-5.5, -38.5)
+shape = SubResource("RectangleShape2D_mus4g")
+
+[connection signal="activated" from="ToBedroom" to="." method="_on_to_bedroom_activated"]
+[connection signal="activated" from="ToLivingRoom" to="." method="_on_to_living_room_activated"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://f0olk820ttwo"]
+
+[ext_resource type="Script" uid="uid://dhj7ih6qhuf6e" path="res://scripts/bedroom.gd" id="1_0grwd"]
+[ext_resource type="Texture2D" uid="uid://ji0x3lullb8a" path="res://images/bedroom.jpg" id="1_2f21x"]
+[ext_resource type="PackedScene" uid="uid://dg10va82lmxvv" path="res://scenes/hotspot.tscn" id="2_bx5pa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0grwd"]
+size = Vector2(909, 72)
+
+[node name="Bedroom" type="Node2D"]
+script = ExtResource("1_0grwd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_2f21x")
+
+[node name="ToCorridor" parent="." instance=ExtResource("2_bx5pa")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToCorridor"]
+position = Vector2(-0.5, 252)
+shape = SubResource("RectangleShape2D_0grwd")
+
+[connection signal="activated" from="ToCorridor" to="." method="_on_to_corridor_activated"]

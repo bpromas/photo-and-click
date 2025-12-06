@@ -7,5 +7,4 @@
 [node name="World" type="Node2D" parent="."]
 script = ExtResource("2_lnu2h")
 
-[node name="Background" type="Sprite2D" parent="World"]
-position = Vector2(580, 328)
+[node name="Camera2D" type="Camera2D" parent="."]
