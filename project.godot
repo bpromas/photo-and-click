@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.5", "Forward Plus")
 
 GameState="*res://scripts/game_state.gd"
 SceneManager="*res://scripts/scene_manager.gd"
+UiManager="*res://scripts/ui_manager.gd"
 
 [editor]
 

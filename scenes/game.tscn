@@ -1,10 +1,24 @@
-[gd_scene load_steps=2 format=3 uid="uid://cb56cg3ohg128"]
-
-[ext_resource type="Script" uid="uid://bc7vb21lrsqq6" path="res://scripts/world.gd" id="2_lnu2h"]
+[gd_scene format=3 uid="uid://cb56cg3ohg128"]
 
 [node name="Game" type="Node2D"]
 
 [node name="World" type="Node2D" parent="."]
-script = ExtResource("2_lnu2h")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextBox" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = -576.0
+offset_top = 164.0
+offset_right = -536.0
+offset_bottom = 187.0
+
+[node name="Timer" type="Timer" parent="UI"]
+wait_time = 3.0
+one_shot = true

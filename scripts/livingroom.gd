@@ -1,15 +1,16 @@
 extends Node2D
 
+@onready var get_keys = $GetKeys
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	if(GameState.has_flag("GOT_KEYS")):
+		get_keys.queue_free()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
-
-
-func _on_to_corridor_activated():
+func _on_to_corridor_activated(hotspot):
 	SceneManager.go_to("corridor")
+
+func _on_get_keys_activated(hotspot):
+	GameState.inventory.push_back("keys")
+	GameState.set_flag("GOT_KEYS")
+	UiManager.set_text("got some keys")
+	hotspot.queue_free()

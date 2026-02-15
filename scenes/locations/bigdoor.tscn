@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://dy5imddimsggh"]
+
+[ext_resource type="Texture2D" uid="uid://b3fawnktarn6n" path="res://images/bigdoor.jpg" id="1_6mssa"]
+[ext_resource type="Script" uid="uid://ddehnw7w8v7aq" path="res://scripts/bigdoor.gd" id="1_via8n"]
+[ext_resource type="PackedScene" uid="uid://dg10va82lmxvv" path="res://scenes/hotspot.tscn" id="2_via8n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7ref"]
+size = Vector2(227, 492)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_via8n"]
+size = Vector2(1367, 282.5)
+
+[node name="BigDoor" type="Node2D"]
+script = ExtResource("1_via8n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 85.999985)
+scale = Vector2(0.666, 0.666)
+texture = ExtResource("1_6mssa")
+
+[node name="ToCreepyBedroom" parent="." instance=ExtResource("2_via8n")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToCreepyBedroom"]
+position = Vector2(20.5, -27)
+shape = SubResource("RectangleShape2D_f7ref")
+
+[node name="ToCorridor" parent="." instance=ExtResource("2_via8n")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToCorridor"]
+position = Vector2(2.5, 403.25)
+shape = SubResource("RectangleShape2D_via8n")
+
+[connection signal="activated" from="ToCreepyBedroom" to="." method="_on_to_creepy_bedroom_activated"]
+[connection signal="activated" from="ToCorridor" to="." method="_on_to_corridor_activated"]

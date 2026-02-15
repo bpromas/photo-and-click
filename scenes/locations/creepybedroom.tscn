@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://bi71vuqx8tuqs"]
+
+[ext_resource type="Script" uid="uid://sookh4hgf4dy" path="res://scripts/creepybedroom.gd" id="1_nqfp3"]
+[ext_resource type="Texture2D" uid="uid://7elwv51nmvsv" path="res://images/creepybedroom.jpg" id="2_uil27"]
+[ext_resource type="PackedScene" uid="uid://dg10va82lmxvv" path="res://scenes/hotspot.tscn" id="3_wv215"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3w27d"]
+size = Vector2(999, 70)
+
+[node name="CreepyBedroom" type="Node2D"]
+script = ExtResource("1_nqfp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_uil27")
+
+[node name="ToBigDoor" parent="." instance=ExtResource("3_wv215")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToBigDoor"]
+position = Vector2(-0.5, 298)
+shape = SubResource("RectangleShape2D_3w27d")
+
+[connection signal="activated" from="ToBigDoor" to="." method="_on_to_big_door_activated"]

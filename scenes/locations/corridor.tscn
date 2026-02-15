@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://kcmp4l3yk5cu"]
+[gd_scene load_steps=7 format=3 uid="uid://kcmp4l3yk5cu"]
 
 [ext_resource type="Texture2D" uid="uid://c68pv6xiti0t7" path="res://images/corridor.jpg" id="1_mj2as"]
 [ext_resource type="Script" uid="uid://djpge8tcb6lfa" path="res://scripts/corridor.gd" id="1_pucmg"]
@@ -9,6 +9,9 @@ size = Vector2(56, 567)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mus4g"]
 size = Vector2(105, 243)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qskkr"]
+size = Vector2(104, 578)
 
 [node name="Corridor" type="Node2D"]
 script = ExtResource("1_pucmg")
@@ -28,5 +31,12 @@ shape = SubResource("RectangleShape2D_pucmg")
 position = Vector2(-5.5, -38.5)
 shape = SubResource("RectangleShape2D_mus4g")
 
+[node name="ToBigDoor" parent="." instance=ExtResource("2_xswuy")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToBigDoor"]
+position = Vector2(-164, -20)
+shape = SubResource("RectangleShape2D_qskkr")
+
 [connection signal="activated" from="ToBedroom" to="." method="_on_to_bedroom_activated"]
 [connection signal="activated" from="ToLivingRoom" to="." method="_on_to_living_room_activated"]
+[connection signal="activated" from="ToBigDoor" to="." method="_on_to_big_door_activated"]

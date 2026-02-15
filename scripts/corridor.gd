@@ -1,15 +1,10 @@
 extends Node2D
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	pass # Replace with function body.
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
-
-func _on_to_bedroom_activated():
+func _on_to_bedroom_activated(hotspot):
 	SceneManager.go_to("bedroom")
 
-func _on_to_living_room_activated():
+func _on_to_living_room_activated(hotspot):
 	SceneManager.go_to("livingroom")
+
+func _on_to_big_door_activated(hotspot):
+	SceneManager.go_to("bigdoor")

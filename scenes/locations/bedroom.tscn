@@ -16,7 +16,7 @@ texture = ExtResource("1_2f21x")
 [node name="ToCorridor" parent="." instance=ExtResource("2_bx5pa")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ToCorridor"]
-position = Vector2(-0.5, 252)
+position = Vector2(0, 252)
 shape = SubResource("RectangleShape2D_0grwd")
 
 [connection signal="activated" from="ToCorridor" to="." method="_on_to_corridor_activated"]
